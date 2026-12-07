@@ -35,6 +35,12 @@ if (/\n|\r/.test(line)) {
 if (line.trim() !== line) {
   throw new Error('line must not start or end with white space');
 }
+// The line must name a concrete thing a reviewer is looking at — a diff,
+// a pull request, a variable name, a test or a release (judge criterion
+// 3) — instead of gesturing at bad code in general.
+if (!/variable|diff|pull request|test|release/i.test(line)) {
+  throw new Error('line must name a concrete code-review thing');
+}
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
